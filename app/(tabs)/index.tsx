@@ -12,6 +12,7 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from 'react-native';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IslamicPattern } from '../../src/components/IslamicPattern';
 import { HijriDateHeader } from '../../src/components/HijriDateHeader';
@@ -71,7 +72,7 @@ export default function HomeScreen() {
           style={styles.locationButton}
           onPress={() => setLocationPickerOpen(true)}
         >
-          <Text style={styles.locationIcon}>📍</Text>
+          <Ionicons name="location-outline" size={16} color={Colors.accent} />
           {locationLoading ? (
             <ActivityIndicator color={Colors.accent} size="small" />
           ) : (
@@ -79,7 +80,7 @@ export default function HomeScreen() {
               {locationName}
             </Text>
           )}
-          <Text style={styles.locationChevron}>›</Text>
+          <Ionicons name="chevron-forward" size={16} color={Colors.textSub} />
         </TouchableOpacity>
 
         {/* Hijri date */}
@@ -99,7 +100,7 @@ export default function HomeScreen() {
             style={styles.setupCard}
             onPress={() => setLocationPickerOpen(true)}
           >
-            <Text style={styles.setupIcon}>🕌</Text>
+            <MaterialCommunityIcons name="mosque" size={48} color={Colors.accent} />
             <Text style={styles.setupTitle}>Set Your Location</Text>
             <Text style={styles.setupSubtitle}>
               Tap to detect your location or search for a city to see accurate prayer times.
@@ -124,7 +125,6 @@ export default function HomeScreen() {
                 displayName={PRAYER_DISPLAY_NAMES[prayer]}
                 arabicName={PRAYER_CARD_DATA[prayer].arabicName}
                 time={todayPrayerTimes[prayer]}
-                icon={PRAYER_CARD_DATA[prayer].icon}
                 isNext={nextPrayer?.name === prayer}
               />
             ))}
@@ -184,18 +184,11 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     gap: 8,
   },
-  locationIcon: {
-    fontSize: 16,
-  },
   locationText: {
     flex: 1,
     fontSize: 14,
     color: Colors.textPrimary,
     fontWeight: '500',
-  },
-  locationChevron: {
-    fontSize: 18,
-    color: Colors.textSub,
   },
   loadingContainer: {
     alignItems: 'center',

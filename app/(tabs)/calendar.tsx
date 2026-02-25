@@ -11,6 +11,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LocationPicker } from '../../src/components/LocationPicker';
 import { IslamicPattern } from '../../src/components/IslamicPattern';
@@ -66,7 +67,8 @@ export default function CalendarScreen() {
           style={styles.locationBtn}
           onPress={() => setLocationPickerOpen(true)}
         >
-          <Text style={styles.locationBtnText}>📍 {location?.city ?? 'Set location'}</Text>
+          <Ionicons name="location-outline" size={12} color={Colors.accent} />
+          <Text style={styles.locationBtnText}>{location?.city ?? 'Set location'}</Text>
         </TouchableOpacity>
       </View>
 
@@ -93,7 +95,7 @@ export default function CalendarScreen() {
           style={styles.setupCard}
           onPress={() => setLocationPickerOpen(true)}
         >
-          <Text style={styles.setupIcon}>📅</Text>
+          <Ionicons name="calendar-outline" size={48} color={Colors.accent} />
           <Text style={styles.setupTitle}>Set Your Location</Text>
           <Text style={styles.setupSubtitle}>
             Required to display prayer times for all 30 days of Ramadan.
@@ -180,6 +182,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   locationBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     backgroundColor: Colors.card,
     paddingHorizontal: 10,
     paddingVertical: 6,
@@ -303,9 +308,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     borderStyle: 'dashed',
-  },
-  setupIcon: {
-    fontSize: 40,
   },
   setupTitle: {
     fontSize: 18,

@@ -13,6 +13,7 @@ import {
   StyleSheet,
   Modal,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../theme/colors';
 import { searchCity, type LocationInfo } from '../api/nominatim';
 import { useLocation } from '../hooks/useLocation';
@@ -76,7 +77,7 @@ export function LocationPicker({ visible, onClose }: LocationPickerProps) {
         <View style={styles.header}>
           <Text style={styles.title}>Select Location</Text>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-            <Text style={styles.closeText}>✕</Text>
+            <Ionicons name="close" size={22} color={Colors.textSub} />
           </TouchableOpacity>
         </View>
 
@@ -89,7 +90,7 @@ export function LocationPicker({ visible, onClose }: LocationPickerProps) {
           {locationLoading ? (
             <ActivityIndicator color={Colors.background} size="small" />
           ) : (
-            <Text style={styles.gpsIcon}>📍</Text>
+            <Ionicons name="locate" size={20} color={Colors.background} />
           )}
           <Text style={styles.gpsText}>
             {locationLoading ? 'Detecting location…' : 'Use Current Location (GPS)'}
@@ -176,10 +177,6 @@ const styles = StyleSheet.create({
   closeButton: {
     padding: 8,
   },
-  closeText: {
-    fontSize: 18,
-    color: Colors.textSub,
-  },
   gpsButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -189,9 +186,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     justifyContent: 'center',
     gap: 8,
-  },
-  gpsIcon: {
-    fontSize: 18,
   },
   gpsText: {
     fontSize: 15,

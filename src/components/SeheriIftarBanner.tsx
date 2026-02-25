@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography } from '../theme/colors';
 import { to12Hour } from '../utils/dateUtils';
 import { useAppStore } from '../store/appStore';
@@ -33,7 +34,7 @@ export function SeheriIftarBanner() {
       {/* Divider */}
       <View style={styles.divider}>
         <View style={styles.dividerLine} />
-        <Text style={styles.dividerIcon}>☽</Text>
+        <Ionicons name="moon" size={14} color={Colors.accent} style={styles.dividerIcon} />
         <View style={styles.dividerLine} />
       </View>
 
@@ -126,8 +127,6 @@ const styles = StyleSheet.create({
     opacity: 0.2,
   },
   dividerIcon: {
-    color: Colors.accent,
-    fontSize: 16,
     marginVertical: 8,
   },
 });

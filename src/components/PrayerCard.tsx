@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { Ionicons, Feather } from '@expo/vector-icons';
 import { Colors, Typography } from '../theme/colors';
 import { to12Hour } from '../utils/dateUtils';
 import type { PrayerName } from '../store/appStore';
@@ -14,7 +15,18 @@ export interface PrayerCardProps {
   arabicName: string;
   time: string | null;
   isNext?: boolean;
-  icon: string;
+}
+
+function PrayerIcon({ name, color }: { name: PrayerName; color: string }) {
+  const size = 20;
+  switch (name) {
+    case 'imsak':   return <Ionicons name="moon-outline" size={size} color={color} />;
+    case 'fajr':    return <Ionicons name="sunny-outline" size={size} color={color} />;
+    case 'dhuhr':   return <Ionicons name="sunny" size={size} color={color} />;
+    case 'asr':     return <Ionicons name="partly-sunny-outline" size={size} color={color} />;
+    case 'maghrib': return <Feather name="sunset" size={size} color={color} />;
+    case 'isha':    return <Ionicons name="moon" size={size} color={color} />;
+  }
 }
 
 export function PrayerCard({
@@ -23,15 +35,15 @@ export function PrayerCard({
   arabicName,
   time,
   isNext,
-  icon,
 }: PrayerCardProps) {
   const formattedTime = time ? to12Hour(time) : '--:-- --';
+  const iconColor = isNext ? Colors.accent : Colors.textSub;
 
   return (
     <View style={[styles.container, isNext && styles.nextContainer]}>
       {isNext && <View style={styles.nextIndicator} />}
       <View style={styles.iconContainer}>
-        <Text style={styles.icon}>{icon}</Text>
+        <PrayerIcon name={name} color={iconColor} />
       </View>
       <View style={styles.textContainer}>
         <Text style={styles.displayName}>{displayName}</Text>
@@ -45,22 +57,22 @@ export function PrayerCard({
   );
 }
 
-export const PRAYER_CARD_DATA: Record<PrayerName, { arabicName: string; icon: string }> = {
-  imsak: { arabicName: 'الإمساك', icon: '🌙' },
-  fajr: { arabicName: 'الفجر', icon: '🌅' },
-  dhuhr: { arabicName: 'الظهر', icon: '☀️' },
-  asr: { arabicName: 'العصر', icon: '🌤' },
-  maghrib: { arabicName: 'المغرب', icon: '🌇' },
-  isha: { arabicName: 'العشاء', icon: '🌃' },
+export const PRAYER_CARD_DATA: Record<PrayerName, { arabicName: string }> = {
+  imsak:   { arabicName: 'الإمساك' },
+  fajr:    { arabicName: 'الفجر' },
+  dhuhr:   { arabicName: 'الظهر' },
+  asr:     { arabicName: 'العصر' },
+  maghrib: { arabicName: 'المغرب' },
+  isha:    { arabicName: 'العشاء' },
 };
 
 export const PRAYER_DISPLAY_NAMES: Record<PrayerName, string> = {
-  imsak: 'Imsak (Seheri)',
-  fajr: 'Fajr',
-  dhuhr: 'Dhuhr',
-  asr: 'Asr',
+  imsak:   'Imsak (Seheri)',
+  fajr:    'Fajr',
+  dhuhr:   'Dhuhr',
+  asr:     'Asr',
   maghrib: 'Maghrib (Iftar)',
-  isha: 'Isha',
+  isha:    'Isha',
 };
 
 const styles = StyleSheet.create({
@@ -103,9 +115,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
-  },
-  icon: {
-    fontSize: 20,
   },
   textContainer: {
     flex: 1,
