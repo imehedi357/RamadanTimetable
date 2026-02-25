@@ -248,8 +248,12 @@ export default function SettingsScreen() {
         <View style={styles.aboutCard}>
           <Text style={styles.aboutTitle}>Ramadan Timetable 2026</Text>
           <Text style={styles.aboutText}>Version 1.0.0</Text>
+          <View style={styles.aboutDivider} />
+          <Text style={styles.aboutCompany}>Liquid Luck</Text>
+          <Text style={styles.aboutDev}>by Mehedi Hasan</Text>
+          <View style={styles.aboutDivider} />
           <Text style={styles.aboutText}>Prayer times from Aladhan.com API</Text>
-          <Text style={styles.aboutText}>Location from OpenStreetMap Nominatim</Text>
+          <Text style={styles.aboutText}>Location powered by OpenStreetMap</Text>
           <Text style={styles.aboutArabic}>رمضان مبارك</Text>
         </View>
 
@@ -452,6 +456,24 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: Colors.textPrimary,
     marginBottom: 4,
+  },
+  aboutCompany: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: Colors.accent,
+    textAlign: 'center',
+  },
+  aboutDev: {
+    fontSize: 12,
+    color: Colors.textSub,
+    textAlign: 'center',
+    marginTop: 2,
+  },
+  aboutDivider: {
+    height: 1,
+    backgroundColor: Colors.border,
+    width: '80%',
+    marginVertical: 8,
   },
   aboutText: {
     fontSize: 12,

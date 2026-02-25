@@ -21,6 +21,7 @@ import { SeheriIftarBanner } from '../../src/components/SeheriIftarBanner';
 import { CountdownTimer } from '../../src/components/CountdownTimer';
 import { PrayerCard, PRAYER_CARD_DATA, PRAYER_DISPLAY_NAMES } from '../../src/components/PrayerCard';
 import { LocationPicker } from '../../src/components/LocationPicker';
+import { QuranQuote } from '../../src/components/QuranQuote';
 import { useLocation } from '../../src/hooks/useLocation';
 import { useTodayPrayerTimes } from '../../src/hooks/usePrayerTimes';
 import { useAppStore, type PrayerName } from '../../src/store/appStore';
@@ -109,6 +110,9 @@ export default function HomeScreen() {
             </Text>
           </TouchableOpacity>
         )}
+
+        {/* Quran Quote of the Day */}
+        <QuranQuote />
 
         {/* Seheri / Iftar banner */}
         {todayPrayerTimes && <SeheriIftarBanner />}
