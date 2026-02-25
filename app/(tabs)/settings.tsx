@@ -14,6 +14,7 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { IslamicPattern } from '../../src/components/IslamicPattern';
 import { LocationPicker } from '../../src/components/LocationPicker';
 import { useLocation } from '../../src/hooks/useLocation';
@@ -45,6 +46,7 @@ const PRAYER_LABELS: Array<{ key: keyof NotificationPrefs; label: string }> = [
 ];
 
 export default function SettingsScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const [locationPickerOpen, setLocationPickerOpen] = useState(false);
   const [methodPickerOpen, setMethodPickerOpen] = useState(false);
   const [notifEnabled, setNotifEnabled] = useState(true);
@@ -115,9 +117,9 @@ export default function SettingsScreen() {
   }, [storeSetArabic]);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <IslamicPattern opacity={0.05} />
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+      <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + 8 }]}>
         <Text style={styles.pageTitle}>Settings</Text>
         <Text style={styles.pageTitleAr}>الإعدادات</Text>
 

@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { IslamicPattern } from '../../src/components/IslamicPattern';
 import { HijriDateHeader } from '../../src/components/HijriDateHeader';
 import { SeheriIftarBanner } from '../../src/components/SeheriIftarBanner';
@@ -29,6 +30,7 @@ import { schedulePrayerNotifications } from '../../src/services/notifications';
 const PRAYERS: PrayerName[] = ['imsak', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 export default function HomeScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const [locationPickerOpen, setLocationPickerOpen] = React.useState(false);
   const { location, locationLoading } = useLocation();
   const { data, isLoading, refetch, isRefetching } = useTodayPrayerTimes();
@@ -46,11 +48,11 @@ export default function HomeScreen() {
     : 'No location set';
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <IslamicPattern opacity={0.06} />
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + 8 }]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl

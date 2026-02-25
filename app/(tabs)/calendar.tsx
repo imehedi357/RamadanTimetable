@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LocationPicker } from '../../src/components/LocationPicker';
 import { IslamicPattern } from '../../src/components/IslamicPattern';
@@ -24,6 +25,7 @@ import type { PrayerTimeRow } from '../../src/db/schema';
 const COLUMNS = ['Day', 'Seheri', 'Fajr', 'Dhuhr', 'Asr', 'Iftar', 'Isha'];
 
 export default function CalendarScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const [locationPickerOpen, setLocationPickerOpen] = React.useState(false);
   const location = useAppStore((s) => s.location);
   const { data: monthData, isLoading, refetch, isRefetching } = useMonthPrayerTimes();
@@ -54,7 +56,7 @@ export default function CalendarScreen() {
   }, []);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <IslamicPattern opacity={0.05} />
 
       {/* Header */}
@@ -115,6 +117,7 @@ export default function CalendarScreen() {
           maxToRenderPerBatch={10}
           windowSize={10}
           style={styles.list}
+          contentContainerStyle={{ paddingBottom: tabBarHeight }}
         />
       )}
 
