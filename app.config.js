@@ -6,24 +6,24 @@ export default {
     slug: 'ramadan-timetable',
     version: '1.0.0',
     orientation: 'portrait',
-    icon: './assets/images/icon.png',
+    icon: './assets/icon.png',
     scheme: 'ramadan',
     userInterfaceStyle: 'dark',
     splash: {
-      image: './assets/images/splash.png',
+      image: './assets/splash-icon.png',
       resizeMode: 'contain',
       backgroundColor: '#0D1B0F',
     },
     ios: {
       supportsTablet: false,
-      bundleIdentifier: 'com.ramadantimetable.app',
+      bundleIdentifier: 'com.liquidluck.ramadantimetable',
     },
     android: {
       adaptiveIcon: {
-        foregroundImage: './assets/images/adaptive-icon.png',
+        foregroundImage: './assets/adaptive-icon.png',
         backgroundColor: '#0D1B0F',
       },
-      package: 'com.ramadantimetable.app',
+      package: 'com.liquidluck.ramadantimetable',
       versionCode: 1,
       permissions: [
         'ACCESS_COARSE_LOCATION',
@@ -37,7 +37,7 @@ export default {
     web: {
       bundler: 'metro',
       output: 'static',
-      favicon: './assets/images/icon.png',
+      favicon: './assets/favicon.png',
     },
     plugins: [
       'expo-router',
@@ -60,7 +60,7 @@ export default {
       [
         'expo-notifications',
         {
-          icon: './assets/images/icon.png',
+          icon: './assets/icon.png',
           color: '#C9A84C',
           sounds: ['./assets/sounds/adhan.mp3'],
         },
@@ -78,7 +78,7 @@ export default {
     },
     extra: {
       eas: {
-        projectId: 'your-eas-project-id',
+        projectId: '6f8354d9-14cd-4533-a9bb-27814473ba88',
       },
     },
   },
